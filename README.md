@@ -1,6 +1,6 @@
 # 🎄 3D Christmas Tree
 
-一个高保真的交互式 3D 圣诞树 Web 应用，采用深祖母绿和高光金色主题，配有电影级辉光效果和动态粒子交互。
+一个交互式 3D 圣诞树 Web 应用，采用深祖母绿和高光金色主题，配有电影级辉光效果和动态粒子交互。
 
 
 https://github.com/user-attachments/assets/791b6b59-f764-4129-a8eb-b4403cb57f00
@@ -8,14 +8,15 @@ https://github.com/user-attachments/assets/791b6b59-f764-4129-a8eb-b4403cb57f00
 
 ## ✨ 功能特性
 
-- 🌲 **粒子圣诞树**：由数千个绿色和金色粒子组成的圆锥形圣诞树
 - 🖼️ **照片挂件**：树上挂载的可自定义照片占位符
-- ⭐ **顶部装饰**：树顶的金色发光圆球
-- 🎨 **电影级效果**：Bloom 后处理效果，呈现梦幻辉光
 - 🎮 **交互动画**：
   - 上下拖动：粒子散开/聚拢
   - 左右拖动：3D 旋转视角
   - 散开时照片自动面向镜头
+- 👋 **手势控制** (需摄像头权限)：
+  - **张开手掌**：粒子散开
+  - **握紧拳头**：粒子聚拢
+  - **左右移动手**：控制树的旋转方向和速度
 
 ## 🚀 快速开始
 
@@ -73,6 +74,7 @@ const y = (Math.random() * TREE_HEIGHT * 0.8) - (TREE_HEIGHT / 2) + 0.5
 - **React Three Fiber** - Three.js 的 React 渲染器
 - **@react-three/drei** - R3F 辅助工具
 - **@react-three/postprocessing** - 后处理效果
+- **MediaPipe** - 手势识别
 - **Vite** - 构建工具
 
 ## 🎁 致谢

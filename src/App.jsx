@@ -6,6 +6,7 @@ import Tree from './components/Tree'
 import Photos from './components/Photos'
 import Star from './components/Star'
 import Overlay from './components/Overlay'
+import GestureController from './components/GestureController'
 
 export default function App() {
   const [scattered, setScattered] = useState(false)
@@ -37,6 +38,32 @@ export default function App() {
     isDragging.current = false
   }
 
+  const [rotationSpeed, setRotationSpeed] = useState(0.1) // Default auto-rotation speed
+
+  const handleGestureMove = (x) => {
+    // x is 0 (left) to 1 (right) from camera perspective
+    // We want:
+    // Center (0.5) -> 0 speed (or slow)
+    // Left (< 0.5) -> Negative speed (Rotate Left)
+    // Right (> 0.5) -> Positive speed (Rotate Right)
+
+    // Note: Camera is mirrored typically? 
+    // If I move my hand right, it appears on right of screen (if mirrored).
+    // MediaPipe x: 0 is left, 1 is right.
+    // Let's assume standard mapping first.
+
+    // Map 0..1 to -2..2 speed
+    // But we want a dead zone in middle
+    const centeredX = x - 0.5;
+    let speed = 0;
+
+    if (Math.abs(centeredX) > 0.1) { // Dead zone of 0.2
+      speed = centeredX * 5; // Scale up
+    }
+
+    setRotationSpeed(speed);
+  }
+
   return (
     <div
       style={{ width: '100%', height: '100%' }}
@@ -63,7 +90,7 @@ export default function App() {
 
         <Suspense fallback={null}>
           <Star scattered={scattered} />
-          <Tree scattered={scattered} />
+          <Tree scattered={scattered} rotationSpeed={rotationSpeed} />
           <Photos scattered={scattered} />
         </Suspense>
 
@@ -72,6 +99,11 @@ export default function App() {
         </EffectComposer>
       </Canvas>
       <Overlay scattered={scattered} />
+      <GestureController
+        onScatter={() => setScattered(true)}
+        onGather={() => setScattered(false)}
+        onMove={handleGestureMove}
+      />
     </div>
   )
 }

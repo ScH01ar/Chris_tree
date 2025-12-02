@@ -8,7 +8,7 @@ const COUNT = 2000
 const TREE_HEIGHT = 8
 const TREE_RADIUS = 3.5
 
-export default function Tree({ scattered }) {
+export default function Tree({ scattered, rotationSpeed = 0.1 }) {
     const mesh = useRef()
     const { positions, colors, targetPositions, randomPositions } = useMemo(() => {
         const positions = new Float32Array(COUNT * 3)
@@ -89,7 +89,7 @@ export default function Tree({ scattered }) {
 
         // Rotate tree slowly if not scattered
         if (!scattered) {
-            mesh.current.rotation.y += delta * 0.1
+            mesh.current.rotation.y += delta * rotationSpeed
         }
     })
 
